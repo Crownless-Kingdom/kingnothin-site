@@ -1,0 +1,235 @@
+@font-face {
+  font-family: "Panchang";
+  src: url("fonts/panchang/Panchang-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Panchang";
+  src: url("fonts/panchang/Panchang-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Dosis";
+  src: url("fonts/dosis/Dosis-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --obs: #0A0A0B;
+  --ivory: #F5F0E8;
+  --silver: #A8A8A0;
+  --gold: #C9A84C;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--obs);
+  color: var(--ivory);
+  font-family: "Dosis", system-ui, sans-serif;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px 32px;
+}
+
+.stack {
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wordmark {
+  font-family: "Panchang", "Dosis", sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  line-height: 1;
+}
+
+.rule {
+  display: block;
+  width: 64px;
+  height: 1px;
+  background: var(--gold);
+  margin: 26px 0 30px;
+  border: 0;
+}
+
+h1 {
+  font-family: "Panchang", "Dosis", sans-serif;
+  font-weight: 500;
+  font-size: clamp(22px, 6.2vw, 36px);
+  line-height: 1.22;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  max-width: 100%;
+}
+
+h1 .desk {
+  display: none;
+}
+
+h1 .mob {
+  display: block;
+}
+
+.group {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.throne {
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--ivory);
+  max-width: 22em;
+  text-wrap: pretty;
+}
+
+.announcement {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--ivory);
+  max-width: 22em;
+  text-wrap: pretty;
+}
+
+.date {
+  margin-top: 26px;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.privacy {
+  margin-top: 26px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--silver);
+  max-width: 28em;
+  text-wrap: pretty;
+}
+
+@media (min-width: 800px) {
+  .page {
+    padding: 64px 48px;
+  }
+
+  .wordmark {
+    font-size: 24px;
+  }
+
+  .rule {
+    width: 80px;
+    margin: 32px 0 36px;
+  }
+
+  h1 {
+    max-width: 1020px;
+  }
+
+  h1 .mob {
+    display: none;
+  }
+
+  h1 .desk {
+    display: block;
+  }
+
+  .group {
+    margin-top: 48px;
+  }
+
+  .throne,
+  .announcement {
+    font-size: 20px;
+    max-width: 28em;
+  }
+
+  .date {
+    margin-top: 32px;
+    font-size: 16px;
+  }
+
+  .privacy {
+    margin-top: 32px;
+    font-size: 16px;
+    max-width: 34em;
+  }
+}
+
+/* Below 375px only: drop the 22px clamp floor so 6.2vw can continue, and
+   ease horizontal padding, so EXTRAORDINARY fits at the 320px reflow width.
+   Tracking and line-height stay at the approved values. Unchanged at 375px+. */
+@media (max-width: 374.98px) {
+  .page {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  h1 {
+    font-size: 6.2vw;
+    letter-spacing: 0.04em;
+    line-height: 1.22;
+  }
+}
+
+/* Motion: one calm fade of the whole composition. The throne line has no motion of its own. */
+.stack {
+  opacity: 0;
+  animation: enter 600ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack {
+    animation: none;
+    opacity: 1;
+  }
+}
