@@ -1,26 +1,5 @@
-@font-face {
-  font-family: "Panchang";
-  src: url("fonts/panchang/Panchang-Semibold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: block;
-}
-
-@font-face {
-  font-family: "Panchang";
-  src: url("fonts/panchang/Panchang-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: block;
-}
-
-@font-face {
-  font-family: "Dosis";
-  src: url("fonts/dosis/Dosis-VariableFont_wght.ttf") format("truetype");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: block;
-}
+/* KINGNOTHIN teaser styles.
+   Display: Xolonium. Body: Mina. Font faces live in fonts/fonts.css. */
 
 :root {
   --obs: #0A0A0B;
@@ -39,8 +18,8 @@ html,
 body {
   background: var(--obs);
   color: var(--ivory);
-  font-family: "Dosis", system-ui, sans-serif;
-  font-weight: 500;
+  font-family: "Mina", system-ui, sans-serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   min-height: 100%;
 }
@@ -68,8 +47,8 @@ body {
 }
 
 .wordmark {
-  font-family: "Panchang", "Dosis", sans-serif;
-  font-weight: 600;
+  font-family: "Xolonium", "Mina", sans-serif;
+  font-weight: 400;
   font-size: 20px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -87,8 +66,8 @@ body {
 }
 
 h1 {
-  font-family: "Panchang", "Dosis", sans-serif;
-  font-weight: 500;
+  font-family: "Xolonium", "Mina", sans-serif;
+  font-weight: 400;
   font-size: clamp(22px, 6.2vw, 36px);
   line-height: 1.22;
   letter-spacing: 0.04em;
@@ -116,7 +95,7 @@ h1 .mob {
 .throne {
   font-size: 18px;
   line-height: 1.45;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ivory);
   max-width: 22em;
   text-wrap: pretty;
@@ -126,7 +105,7 @@ h1 .mob {
   margin-top: 16px;
   font-size: 18px;
   line-height: 1.5;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ivory);
   max-width: 22em;
   text-wrap: pretty;
@@ -136,7 +115,7 @@ h1 .mob {
   margin-top: 26px;
   font-size: 16px;
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--silver);
@@ -146,7 +125,7 @@ h1 .mob {
   margin-top: 26px;
   font-size: 16px;
   line-height: 1.5;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--silver);
   max-width: 28em;
   text-wrap: pretty;

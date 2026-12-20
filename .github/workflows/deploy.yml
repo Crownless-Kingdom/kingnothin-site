@@ -15,57 +15,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check-panchang:
-    name: Block tracked Panchang files
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out this repository
-        uses: actions/checkout@v4
-      - name: Fail if any Panchang* file is tracked
-        run: |
-          set -euo pipefail
-          hits="$(git ls-files | grep -Ei '(^|/)Panchang|fonts/panchang/' || true)"
-          if [ -n "$hits" ]; then
-            echo "Error: Panchang font files must not be tracked in this public repository."
-            echo "$hits"
-            exit 1
-          fi
-          echo "OK: no tracked Panchang files."
-
   build:
     name: Build Pages artifact
-    needs: check-panchang
     runs-on: ubuntu-latest
     steps:
       - name: Check out this repository
         uses: actions/checkout@v4
 
-      - name: Check out the private font store
-        uses: actions/checkout@v4
-        with:
-          repository: Crownless-Kingdom/kn-fonts-private
-          token: ${{ secrets.KN_FONTS_TOKEN }}
-          path: _fonts_private
-          persist-credentials: false
-
-      - name: Assemble the site and copy official Panchang WOFF2 files
+      - name: Assemble the site
         run: |
           set -euo pipefail
-          mkdir -p _site/fonts/dosis _site/fonts/panchang
+          mkdir -p _site/fonts
           cp index.html styles.css _site/
-          cp fonts/dosis/Dosis-VariableFont_wght.ttf fonts/dosis/OFL.txt _site/fonts/dosis/
-
-          src="_fonts_private/fonts/panchang"
-          for f in Panchang-Medium.woff2 Panchang-Semibold.woff2; do
-            if [ ! -f "$src/$f" ]; then
-              echo "Error: missing official file $src/$f"
-              echo "The private store must contain:"
-              echo "  fonts/panchang/Panchang-Medium.woff2"
-              echo "  fonts/panchang/Panchang-Semibold.woff2"
-              exit 1
-            fi
-            cp "$src/$f" "_site/fonts/panchang/$f"
-          done
+          cp fonts/fonts.css fonts/LICENSES.md _site/fonts/
 
           echo "Artifact contents:"
           find _site -type f | sort

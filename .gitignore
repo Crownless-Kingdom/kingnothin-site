@@ -1,8 +1,5 @@
-# ITF FFL 2.0: official Panchang files must never be committed.
-# They are copied into the Pages artifact at deploy time from a private store.
-Panchang*
-**/Panchang*
-fonts/panchang/
+# Build output
+_site/
 
 # Local noise
 .DS_Store
