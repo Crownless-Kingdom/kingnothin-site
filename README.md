@@ -6,16 +6,11 @@ The page is designed to be published with GitHub Pages from this repository, usi
 
 ## Fonts
 
-- **Dosis** is included here under the SIL Open Font License, Version 1.1. The licence file is in `fonts/dosis/OFL.txt`.
-- **Panchang** is self-hosted from the official unmodified WOFF2 files. Those files must not be committed to this repository. A GitHub Actions workflow copies them into the Pages artifact from a private store at deploy time. A CI job in the same workflow fails if any `Panchang*` file is tracked.
+- **Xolonium** (display) and **Mina** (body), both under the SIL Open Font License, Version 1.1. See `fonts/LICENSES.md`.
+- The fonts are embedded in `fonts/fonts.css` as data URIs, so the page makes no third-party font requests and the deploy needs no private font store or Actions secret.
 
 ## Deploy
 
-1. In the organization, create a private repository named `kn-fonts-private`.
-2. Put these official, unmodified WOFF2 files in that repository:
-   - `fonts/panchang/Panchang-Medium.woff2`
-   - `fonts/panchang/Panchang-Semibold.woff2`
-3. Create a fine-grained personal access token that can read the contents of `kn-fonts-private` only, and add it to this repository as an Actions secret named `KN_FONTS_TOKEN`.
-4. In this repository’s settings, set Pages to deploy with GitHub Actions, and allow the `github-pages` environment if prompted.
+In this repository's settings, set Pages to deploy with GitHub Actions, and allow the `github-pages` environment if prompted.
 
-Pushes to `main` run the workflow. The workflow does not contain any secret values.
+Pushes to `main` run the workflow.
